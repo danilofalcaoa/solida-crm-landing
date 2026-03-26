@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sólida CRM — O sistema que organiza seus chamados e ainda vende por você</title>
+  <meta name="description" content="CRM completo para empresas de serviços. Kanban, WhatsApp automático, orçamentos, OS e financeiro em um único lugar. Sem complexidade, sem mensalidade por módulo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:            #002e78;
+      --primary-container:  #0043a7;
+      --primary-fixed:      #d4e1ff;
+      --tertiary:           #4edea3;
+      --tertiary-dark:      #003c27;
+      --error:              #ba1a1a;
+      --warning:            #e07b00;
+      --surface:            #f9f9ff;
+      --surface-low:        #f0f3ff;
+      --surface-lowest:     #ffffff;
+      --surface-container:  #e4e8f5;
+      --surface-high:       #d8ddef;
+      --on-surface:         #111c2d;
+      --on-surface-var:     #44495a;
+      --outline-var:        rgba(194, 198, 209, 0.20);
+      --shadow-card:        0 2px 8px rgba(17,28,45,0.06);
+      --shadow-hover:       0 6px 20px rgba(17,28,45,0.10);
+      --shadow-modal:       0 12px 40px rgba(17,28,45,0.14);
+      --shadow-float:       0 20px 60px rgba(17,28,45,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--surface);
+      color: var(--on-surface);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(249, 249, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--outline-var);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo-text {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .logo-text span { color: var(--primary); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-link {
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-var);
+      text-decoration: none;
+      transition: background 150ms, color 150ms;
+    }
+    .nav-link:hover { background: var(--surface-container); color: var(--on-surface); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font: 600 0.875rem 'Inter';
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: opacity 150ms, transform 100ms;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { opacity: 0.90; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary-lg {
+      padding: 14px 32px;
+      font-size: 1rem;
+      border-radius: 12px;
+    }
+    .btn-ghost-lg {
+      padding: 14px 28px;
+      border-radius: 12px;
+      font: 500 1rem 'Inter';
+      color: var(--on-surface-var);
+      text-decoration: none;
+      transition: background 150ms, color 150ms;
+    }
+    .btn-ghost-lg:hover { background: var(--surface-container); color: var(--on-surface); }
+
+    /* ─── SECTIONS ───────────────────────────────────────────────── */
+    section { padding: 100px 40px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font: 600 0.75rem 'Inter';
+      color: var(--primary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .section-sub {
+      font-size: 1.0625rem;
+      color: var(--on-surface-var);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    #hero {
+      padding: 140px 40px 80px;
+      background: linear-gradient(160deg, var(--surface-lowest) 0%, var(--surface-low) 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,67,167,0.07) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-fixed);
+      color: var(--primary);
+      font: 600 0.75rem 'Inter';
+      padding: 6px 14px;
+      border-radius: 9999px;
+      margin-bottom: 28px;
+      letter-spacing: 0.04em;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      background: var(--primary);
+      border-radius: 50%;
+    }
+    .hero-title {
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin-bottom: 24px;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.0625rem;
+      color: var(--on-surface-var);
+      line-height: 1.75;
+      margin-bottom: 40px;
+      max-width: 480px;
+    }
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .proof-avatars {
+      display: flex;
+    }
+    .proof-avatars .av {
+      width: 32px; height: 32px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      color: #fff;
+      font: 600 0.6875rem 'Inter';
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid var(--surface-lowest);
+      margin-left: -8px;
+    }
+    .proof-avatars .av:first-child { margin-left: 0; }
+    .proof-text {
+      font-size: 0.8125rem;
+      color: var(--on-surface-var);
+    }
+    .proof-text strong { color: var(--on-surface); }
+
+    /* Hero mock */
+    .hero-mock {
+      background: var(--surface-lowest);
+      border-radius: 20px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
+      border: 1px solid var(--outline-var);
+    }
+    .mock-topbar {
+      background: var(--surface-low);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--outline-var);
+    }
+    .mock-dots { display: flex; gap: 6px; }
+    .mock-dots span {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .d1 { background: #ff5f57; }
+    .d2 { background: #febc2e; }
+    .d3 { background: #28c840; }
+    .mock-title {
+      font: 600 0.75rem 'Inter';
+      color: var(--on-surface-var);
+    }
+    .mock-body { padding: 20px; display: flex; gap: 12px; }
+    .mock-col {
+      background: var(--surface-low);
+      border-radius: 12px;
+      padding: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+    .mock-col-head {
+      font: 600 0.6875rem 'Inter';
+      color: var(--on-surface-var);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-count {
+      background: var(--surface-container);
+      color: var(--on-surface-var);
+      font: 600 0.625rem 'Inter';
+      padding: 1px 6px;
+      border-radius: 9999px;
+    }
+    .mock-card {
+      background: var(--surface-lowest);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-card);
+    }
+    .mock-card-label {
+      font: 500 0.6875rem 'Inter';
+      color: var(--on-surface-var);
+      margin-bottom: 4px;
+    }
+    .mock-card-name {
+      font: 600 0.75rem 'Inter';
+      color: var(--on-surface);
+    }
+    .mock-card-val {
+      font: 400 0.625rem 'JetBrains Mono';
+      color: var(--on-surface-var);
+      margin-top: 4px;
+    }
+    .badge-sm {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font: 600 0.5625rem 'Inter';
+    }
+    .b-urgente { background: #ffdad6; color: #ba1a1a; }
+    .b-agend   { background: #e8f0fe; color: #1a56db; }
+    .b-ok      { background: #e6f4ea; color: #137333; }
+
+    /* ─── PROBLEMA ───────────────────────────────────────────────── */
+    #problema {
+      background: var(--on-surface);
+      color: var(--surface-lowest);
+      padding: 100px 40px;
+    }
+    #problema .section-label { color: var(--tertiary); }
+    #problema .section-title { color: var(--surface-lowest); }
+    #problema .section-sub   { color: #9aa3b8; max-width: 600px; }
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .pain-card {
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: background 200ms;
+    }
+    .pain-card:hover { background: rgba(255,255,255,0.08); }
+    .pain-icon {
+      font-size: 1.75rem;
+      margin-bottom: 16px;
+    }
+    .pain-title {
+      font: 600 1rem 'Inter';
+      color: #e2e8f5;
+      margin-bottom: 10px;
+    }
+    .pain-text {
+      font: 400 0.875rem 'Inter';
+      color: #9aa3b8;
+      line-height: 1.65;
+    }
+
+    /* ─── FEATURES ───────────────────────────────────────────────── */
+    #features { background: var(--surface-lowest); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .feature-card {
+      background: var(--surface-lowest);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 200ms, transform 200ms;
+    }
+    .feature-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-3px);
+    }
+    .feature-icon {
+      width: 48px; height: 48px;
+      background: var(--primary-fixed);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.375rem;
+    }
+    .feature-title {
+      font: 600 1rem 'Inter';
+      color: var(--on-surface);
+      margin-bottom: 10px;
+    }
+    .feature-text {
+      font: 400 0.875rem 'Inter';
+      color: var(--on-surface-var);
+      line-height: 1.65;
+    }
+
+    /* ─── COMO FUNCIONA ──────────────────────────────────────────── */
+    #como-funciona { background: var(--surface-low); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 56px;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 28px;
+      left: calc(33.33% - 12px);
+      right: calc(33.33% - 12px);
+      height: 2px;
+      background: var(--primary-fixed);
+    }
+    .step { text-align: center; }
+    .step-num {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      color: #fff;
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 4px 16px rgba(0,46,120,0.30);
+    }
+    .step-title {
+      font: 600 1.0625rem 'Inter';
+      color: var(--on-surface);
+      margin-bottom: 10px;
+    }
+    .step-text {
+      font: 400 0.875rem 'Inter';
+      color: var(--on-surface-var);
+      line-height: 1.65;
+    }
+
+    /* ─── MÉTRICAS ───────────────────────────────────────────────── */
+    #metricas { background: var(--surface-lowest); padding: 80px 40px; }
+    .metricas-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .metric-tile {
+      background: var(--surface-lowest);
+      border-radius: 14px;
+      padding: 24px 24px 24px 28px;
+      border-left: 4px solid var(--primary);
+      box-shadow: var(--shadow-card);
+    }
+    .metric-label {
+      font: 500 0.6875rem 'Inter';
+      color: var(--on-surface-var);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .metric-value {
+      font-family: 'Manrope', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1;
+      margin: 10px 0 6px;
+    }
+    .metric-delta {
+      font: 500 0.8125rem 'Inter';
+      color: #137333;
+    }
+
+    /* ─── DEPOIMENTOS ────────────────────────────────────────────── */
+    #depoimentos { background: var(--surface-low); }
+    .dep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 56px;
+    }
+    .dep-card {
+      background: var(--surface-lowest);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .dep-stars {
+      color: #f59e0b;
+      font-size: 0.875rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .dep-text {
+      font: 400 0.9375rem 'Inter';
+      color: var(--on-surface);
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+    .dep-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dep-av {
+      width: 40px; height: 40px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      color: #fff;
+      font: 600 0.875rem 'Inter';
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .dep-name { font: 600 0.875rem 'Inter'; color: var(--on-surface); }
+    .dep-role { font: 400 0.75rem 'Inter'; color: var(--on-surface-var); }
+
+    /* ─── PREÇO ──────────────────────────────────────────────────── */
+    #preco { background: var(--surface-lowest); }
+    .preco-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 64px;
+      align-items: start;
+      margin-top: 56px;
+    }
+    .preco-includes { }
+    .includes-title {
+      font: 600 1rem 'Inter';
+      color: var(--on-surface);
+      margin-bottom: 24px;
+    }
+    .includes-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .includes-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font: 400 0.9375rem 'Inter';
+      color: var(--on-surface-var);
+    }
+    .check {
+      width: 20px; height: 20px;
+      background: var(--tertiary);
+      border-radius: 9999px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .check svg { width: 11px; height: 11px; stroke: var(--tertiary-dark); stroke-width: 2.5; }
+
+    .plan-card {
+      background: var(--surface-lowest);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid var(--outline-var);
+      position: sticky;
+      top: 80px;
+    }
+    .plan-badge {
+      background: var(--primary-fixed);
+      color: var(--primary);
+      font: 600 0.6875rem 'Inter';
+      padding: 4px 12px;
+      border-radius: 9999px;
+      display: inline-block;
+      margin-bottom: 24px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .plan-name {
+      font-family: 'Manrope', sans-serif;
+      font-size: 1.375rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: 6px;
+    }
+    .plan-desc {
+      font: 400 0.875rem 'Inter';
+      color: var(--on-surface-var);
+      margin-bottom: 28px;
+    }
+    .plan-price {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .price-from {
+      font: 400 0.875rem 'Inter';
+      color: var(--on-surface-var);
+      text-decoration: line-through;
+    }
+    .price-currency {
+      font: 600 1.125rem 'Inter';
+      color: var(--on-surface);
+    }
+    .price-value {
+      font-family: 'Manrope', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .price-period {
+      font: 500 0.875rem 'Inter';
+      color: var(--on-surface-var);
+    }
+    .price-note {
+      font: 400 0.75rem 'Inter';
+      color: var(--on-surface-var);
+      margin-bottom: 32px;
+    }
+    .plan-divider {
+      height: 1px;
+      background: var(--outline-var);
+      margin: 24px 0;
+    }
+    .plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+    .plan-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font: 500 0.875rem 'Inter';
+      color: var(--on-surface-var);
+    }
+    .plan-feature .dot {
+      width: 6px; height: 6px;
+      background: var(--tertiary);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .plan-cta {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, var(--primary), var(--primary-container));
+      color: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      font: 600 1rem 'Inter';
+      text-decoration: none;
+      transition: opacity 150ms, transform 100ms;
+      margin-bottom: 16px;
+    }
+    .plan-cta:hover { opacity: 0.90; transform: translateY(-1px); }
+    .plan-guarantee {
+      text-align: center;
+      font: 400 0.75rem 'Inter';
+      color: var(--on-surface-var);
+    }
+
+    /* ─── FAQ ────────────────────────────────────────────────────── */
+    #faq { background: var(--surface-low); }
+    .faq-list {
+      max-width: 720px;
+      margin: 56px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .faq-item {
+      background: var(--surface-lowest);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      text-align: left;
+      padding: 22px 24px;
+      font: 600 0.9375rem 'Inter';
+      color: var(--on-surface);
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transition: background 150ms;
+    }
+    .faq-q:hover { background: var(--surface-container); }
+    .faq-icon {
+      width: 22px; height: 22px;
+      background: var(--primary-fixed);
+      color: var(--primary);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 200ms;
+      line-height: 1;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 300ms ease, padding 300ms ease;
+    }
+    .faq-item.open .faq-a { max-height: 400px; }
+    .faq-a-inner {
+      padding: 0 24px 22px;
+      font: 400 0.9375rem 'Inter';
+      color: var(--on-surface-var);
+      line-height: 1.75;
+    }
+
+    /* ─── CTA FINAL ──────────────────────────────────────────────── */
+    #cta-final {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+      padding: 100px 40px;
+      text-align: center;
+    }
+    #cta-final .section-label { color: rgba(212, 225, 255, 0.7); }
+    #cta-final .section-title { color: #fff; }
+    #cta-final .section-sub   { color: rgba(212, 225, 255, 0.80); max-width: 520px; margin: 0 auto 48px; }
+    .cta-final-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      padding: 16px 36px;
+      border-radius: 12px;
+      font: 600 1rem 'Inter';
+      text-decoration: none;
+      transition: opacity 150ms, transform 100ms;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-white:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      padding: 16px 28px;
+      border-radius: 12px;
+      font: 600 1rem 'Inter';
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.40);
+      transition: border-color 150ms, background 150ms;
+    }
+    .btn-outline-white:hover {
+      border-color: rgba(255,255,255,0.70);
+      background: rgba(255,255,255,0.08);
+    }
+    .cta-note {
+      margin-top: 28px;
+      font: 400 0.8125rem 'Inter';
+      color: rgba(212, 225, 255, 0.60);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--on-surface);
+      padding: 56px 40px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .footer-logo .logo-text { color: #e2e8f5; }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font: 400 0.875rem 'Inter';
+      color: #9aa3b8;
+      text-decoration: none;
+      transition: color 150ms;
+    }
+    .footer-links a:hover { color: #e2e8f5; }
+    .footer-copy {
+      font: 400 0.75rem 'Inter';
+      color: #9aa3b8;
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-mock { max-width: 480px; }
+      .pain-grid,
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .metricas-grid { grid-template-columns: repeat(2, 1fr); }
+      .preco-wrapper { grid-template-columns: 1fr; }
+      .plan-card { position: static; }
+      .dep-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      section { padding: 72px 24px; }
+      #hero { padding: 120px 24px 64px; }
+      .nav-inner { padding: 0 24px; }
+      .nav-links .nav-link { display: none; }
+      .pain-grid,
+      .features-grid,
+      .dep-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 32px; }
+      .steps::before { display: none; }
+      .metricas-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-cta-group { flex-direction: column; align-items: flex-start; }
+      footer .footer-inner { flex-direction: column; align-items: flex-start; gap: 24px; }
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 500ms ease, transform 500ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─────────────────────────────────────────────────────────── -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5.5C15 4.12 13.88 3 12.5 3H7.5C6.12 3 5 4.12 5 5.5C5 6.88 6.12 8 7.5 8H12.5C13.88 8 15 9.12 15 10.5C15 11.88 13.88 13 12.5 13H7.5C6.12 13 5 14.12 5 15.5C5 16.88 6.12 18 7.5 18H12.5C13.88 18 15 16.88 15 15.5" stroke="white" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">Sólida <span>CRM</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#features"      class="nav-link">Funcionalidades</a>
+      <a href="#como-funciona" class="nav-link">Como funciona</a>
+      <a href="#depoimentos"   class="nav-link">Depoimentos</a>
+      <a href="#faq"           class="nav-link">Dúvidas</a>
+      <a href="#preco" class="btn-primary">Ver plano →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── HERO ─────────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Sistema completo para empresas de serviços
+      </div>
+      <h1 class="hero-title">
+        Chega de perder<br/>chamado no WhatsApp<br/>e <em>cliente por descuido.</em>
+      </h1>
+      <p class="hero-sub">
+        O Sólida CRM organiza seus atendimentos, manda mensagem automática, gera orçamento em PDF e ainda lembra seus clientes da visita agendada — tudo junto, num único sistema.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#preco" class="btn-primary btn-primary-lg">
+          Quero experimentar agora →
+        </a>
+        <a href="#como-funciona" class="btn-ghost-lg">Ver como funciona</a>
+      </div>
+      <div class="hero-proof">
+        <div class="proof-avatars">
+          <div class="av">MR</div>
+          <div class="av">JC</div>
+          <div class="av">TA</div>
+          <div class="av">+</div>
+        </div>
+        <p class="proof-text"><strong>+80 empresas</strong> já usam o Sólida no dia a dia</p>
+      </div>
+    </div>
+
+    <!-- Mock Kanban -->
+    <div class="hero-mock">
+      <div class="mock-topbar">
+        <div class="mock-dots">
+          <span class="d1"></span><span class="d2"></span><span class="d3"></span>
+        </div>
+        <span class="mock-title">Kanban de chamados</span>
+      </div>
+      <div class="mock-body">
+        <div class="mock-col">
+          <div class="mock-col-head">Pendente <span class="mock-count">4</span></div>
+          <div class="mock-card">
+            <div class="mock-card-label"><span class="badge-sm b-urgente">● Urgente</span></div>
+            <div class="mock-card-name">João Ferreira</div>
+            <div class="mock-card-val">Desentupimento — R$ 280</div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-name">Ana Costa</div>
+            <div class="mock-card-val">Instalação hidráulica</div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-name">Carlos Lima</div>
+            <div class="mock-card-val">Vazamento no banheiro</div>
+          </div>
+        </div>
+        <div class="mock-col">
+          <div class="mock-col-head">Agendado <span class="mock-count">2</span></div>
+          <div class="mock-card">
+            <div class="mock-card-label"><span class="badge-sm b-agend">● 27/03 14h</span></div>
+            <div class="mock-card-name">Sabores da Nina</div>
+            <div class="mock-card-val">Dedetização — R$ 450</div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-label"><span class="badge-sm b-agend">● 28/03 09h</span></div>
+            <div class="mock-card-name">Maria Souza</div>
+            <div class="mock-card-val">Limpeza de caixa d'água</div>
+          </div>
+        </div>
+        <div class="mock-col">
+          <div class="mock-col-head">Concluído <span class="mock-count">6</span></div>
+          <div class="mock-card">
+            <div class="mock-card-label"><span class="badge-sm b-ok">✓ Pago</span></div>
+            <div class="mock-card-name">Pedro Alves</div>
+            <div class="mock-card-val">Ar-condicionado — R$ 320</div>
+          </div>
+          <div class="mock-card">
+            <div class="mock-card-label"><span class="badge-sm b-ok">✓ Pago</span></div>
+            <div class="mock-card-name">Emillie Santos</div>
+            <div class="mock-card-val">Limpeza de gordura — R$ 190</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MÉTRICAS ──────────────────────────────────────────────────────── -->
+<section id="metricas">
+  <div class="container">
+    <div class="metricas-grid">
+      <div class="metric-tile reveal">
+        <div class="metric-label">Tempo economizado por dia</div>
+        <div class="metric-value" style="font-family:'Manrope'">2h+</div>
+        <div class="metric-delta">↑ sem cobranças manuais</div>
+      </div>
+      <div class="metric-tile reveal">
+        <div class="metric-label">Serviços organizados</div>
+        <div class="metric-value" style="font-family:'Manrope'">∞</div>
+        <div class="metric-delta">↑ sem limite de chamados</div>
+      </div>
+      <div class="metric-tile reveal">
+        <div class="metric-label">Mensagens automáticas</div>
+        <div class="metric-value" style="font-family:'Manrope'">6+</div>
+        <div class="metric-delta">↑ gatilhos configuráveis</div>
+      </div>
+      <div class="metric-tile reveal">
+        <div class="metric-label">Ferramentas substituídas</div>
+        <div class="metric-value" style="font-family:'Manrope'">5+</div>
+        <div class="metric-delta">↓ num só sistema</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PROBLEMA ──────────────────────────────────────────────────────── -->
+<section id="problema">
+  <div class="container">
+    <p class="section-label">Isso te soa familiar?</p>
+    <h2 class="section-title">A bagunça que drena seu tempo<br/>e custa dinheiro todo mês</h2>
+    <p class="section-sub">Não é falta de trabalho. É falta de organização — e as ferramentas que existem no mercado foram feitas pra empresa grande, não pra você.</p>
+    <div class="pain-grid">
+      <div class="pain-card reveal">
+        <div class="pain-icon">📱</div>
+        <div class="pain-title">Chamado sumindo no WhatsApp</div>
+        <div class="pain-text">O cliente mandou mensagem, você respondeu de boca, e dois dias depois esqueceu de mandar o técnico. Acontece sempre.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">📋</div>
+        <div class="pain-title">Orçamento no papel (ou no Word)</div>
+        <div class="pain-text">Demora, fica feio e o cliente não leva a sério. Sem falar que você não sabe quais foram aprovados e quais não foram.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">💸</div>
+        <div class="pain-title">Financeiro no achismo</div>
+        <div class="pain-text">Quanto você faturou esse mês? Quem ainda não pagou? Sem um sistema, é impossível saber de verdade.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">🕐</div>
+        <div class="pain-title">Cobrança feita na mão</div>
+        <div class="pain-text">Você liga, manda mensagem, esquece, liga de novo. Isso consome horas e ainda constrange. Deveria ser automático.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">🗓️</div>
+        <div class="pain-title">Agenda virou uma bagunça</div>
+        <div class="pain-text">Dois técnicos no mesmo endereço, ou cliente que confirmou mas não foi avisado a tempo. Conflito de agenda é prejuízo certo.</div>
+      </div>
+      <div class="pain-card reveal">
+        <div class="pain-icon">😤</div>
+        <div class="pain-title">Muitos apps, nenhum integrado</div>
+        <div class="pain-text">WhatsApp, planilha, Google Agenda, Trello, bloco de notas... cada um num lugar diferente e nada conversa entre si.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ──────────────────────────────────────────────────────── -->
+<section id="features">
+  <div class="container">
+    <p class="section-label">O que está incluso</p>
+    <h2 class="section-title">Tudo que uma empresa de serviços<br/>precisa para rodar bem</h2>
+    <p class="section-sub">Nada que você não vai usar. Tudo que você vai precisar. Sem módulo extra, sem taxa por funcionalidade.</p>
+    <div class="features-grid">
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🗂️</div>
+        <div class="feature-title">Kanban de chamados</div>
+        <div class="feature-text">Visualize todos os seus atendimentos em colunas: Pendente, Agendado, Em andamento, Concluído. Arraste e solte para atualizar o status. Urgentes aparecem destacados automaticamente.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">💬</div>
+        <div class="feature-title">Chat integrado com WhatsApp</div>
+        <div class="feature-text">Responda seus clientes direto pelo sistema. Histórico completo de cada conversa, envio de imagem, áudio e documento, e filtro por etapa do funil — tudo sem abrir o celular.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">🤖</div>
+        <div class="feature-title">Chatbot com IA (GPT-4o)</div>
+        <div class="feature-text">Configure um assistente inteligente para atender seus clientes fora do horário. Ele entende o contexto, usa o histórico da conversa e responde como se fosse você — sem robô travado.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📄</div>
+        <div class="feature-title">Orçamentos em PDF</div>
+        <div class="feature-text">Monte orçamentos profissionais em segundos, com itens, valores e dados da empresa. Envie o link direto no WhatsApp. O cliente aprova ou recusa e você vê tudo no sistema.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📋</div>
+        <div class="feature-title">Ordem de Serviço</div>
+        <div class="feature-text">Gere OS vinculada ao orçamento aprovado ou crie avulsa. Tudo com PDF gerado automaticamente, número sequencial e histórico por cliente — sem precisar de outro sistema.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">📅</div>
+        <div class="feature-title">Agenda de visitas</div>
+        <div class="feature-text">Agende serviços com data, hora e técnico responsável. O sistema avisa o cliente automaticamente e sincroniza com o Kanban — sem conflito e sem esquecimento.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Financeiro simples</div>
+        <div class="feature-text">Controle o que foi pago, o que está pendente e quem está inadimplente. Registre o método de pagamento e veja seu faturamento real sem precisar de planilha.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">⚡</div>
+        <div class="feature-title">Mensagens automáticas</div>
+        <div class="feature-text">Configure gatilhos que disparam mensagens no WhatsApp automaticamente: quando um serviço é agendado, concluído, orçamento enviado, cobrança pendente e muito mais.</div>
+      </div>
+
+      <div class="feature-card reveal">
+        <div class="feature-icon">⭐</div>
+        <div class="feature-title">Avaliações dos clientes</div>
+        <div class="feature-text">Coleta feedback dos atendimentos concluídos. Saiba o que está funcionando, corrija o que não está e construa uma reputação sólida com cada serviço entregue.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMO FUNCIONA ──────────────────────────────────────────────────── -->
+<section id="como-funciona">
+  <div class="container">
+    <p class="section-label" style="text-align:center">Sem complicação</p>
+    <h2 class="section-title" style="text-align:center">Em 3 passos você já está<br/>operando com tudo organizado</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div class="step-title">Cadastre sua empresa</div>
+        <div class="step-text">Insira os dados da empresa, conecte seu WhatsApp via QR Code e configure as colunas do Kanban do jeito que faz sentido para o seu fluxo de trabalho.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div class="step-title">Cadastre seus clientes e técnicos</div>
+        <div class="step-text">Importe ou cadastre seus clientes manualmente. Adicione os técnicos da equipe. O sistema começa a organizar tudo automaticamente a partir daí.</div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div class="step-title">Comece a atender</div>
+        <div class="step-text">Todo chamado vira um card no Kanban. Orçamento enviado, agendamento feito, cobrança disparada — o sistema cuida do processo enquanto você cuida do serviço.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DEPOIMENTOS ───────────────────────────────────────────────────── -->
+<section id="depoimentos">
+  <div class="container">
+    <p class="section-label">Quem já usa</p>
+    <h2 class="section-title">O que os clientes dizem depois<br/>de alguns dias usando</h2>
+    <div class="dep-grid">
+
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Antes eu usava WhatsApp, caderno e planilha ao mesmo tempo. Hoje tudo está num lugar só. O que mais me impressionou foi o chatbot — ele atende enquanto eu estou no serviço e o cliente nem percebe."</p>
+        <div class="dep-author">
+          <div class="dep-av">MR</div>
+          <div>
+            <div class="dep-name">Marcos Rodrigues</div>
+            <div class="dep-role">Desentupidora MR, São Paulo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"O que eu mais precisava era do orçamento em PDF. Antes eu mandava foto de papel mesmo, não tinha como cobrar mais caro. Agora meu orçamento é profissional e o cliente respeita mais."</p>
+        <div class="dep-author">
+          <div class="dep-av">JC</div>
+          <div>
+            <div class="dep-name">Juliana Castro</div>
+            <div class="dep-role">Controle de Pragas JC, Campinas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dep-card reveal">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-text">"Minha maior dor era o financeiro. Não sabia o que entrou, o que está pendente, quem devia. Agora vejo tudo numa tela. Em três meses percebi que estava cobrando menos do que deveria em alguns serviços."</p>
+        <div class="dep-author">
+          <div class="dep-av">TA</div>
+          <div>
+            <div class="dep-name">Thiago Almeida</div>
+            <div class="dep-role">Instalações Hidráulicas, Ribeirão Preto</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── PREÇO ──────────────────────────────────────────────────────────── -->
+<section id="preco">
+  <div class="container">
+    <p class="section-label">Preço</p>
+    <h2 class="section-title">Um plano só.<br/>Tudo incluso. Sem surpresa.</h2>
+    <p class="section-sub">Nada de módulo extra, nada de taxa por usuário adicional, nada de cobrar separado por funcionalidade. Um valor, tudo dentro.</p>
+
+    <div class="preco-wrapper">
+      <div class="preco-includes">
+        <div class="includes-title">O que você recebe no plano:</div>
+        <ul class="includes-list">
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Kanban ilimitado com quantas colunas e cards precisar</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Chat WhatsApp com histórico completo por cliente</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Chatbot com IA (GPT-4o) para atendimento automático</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Orçamentos profissionais em PDF com link compartilhável</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Ordens de Serviço geradas automaticamente ou avulsas</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Agenda com notificação automática para o cliente</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Controle financeiro completo (pago, pendente, inadimplente)</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>6 gatilhos de mensagem automática via WhatsApp</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Cadastro ilimitado de clientes e técnicos</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Dashboard com métricas em tempo real</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Avaliações de atendimento pós-serviço</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Suporte via WhatsApp (tempo de resposta em horas)</span>
+          </li>
+          <li>
+            <span class="check"><svg viewBox="0 0 11 11" fill="none"><polyline points="1.5,5.5 4.5,8.5 9.5,2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span>Atualizações gratuitas — o que entrar no sistema, você recebe</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="plan-card">
+        <span class="plan-badge">Plano completo</span>
+        <div class="plan-name">Sólida Total</div>
+        <div class="plan-desc">Para empresas de serviço que querem operar como profissional.</div>
+        <div class="plan-price">
+          <span class="price-from">R$ 397</span>
+          <span class="price-currency">R$</span>
+          <span class="price-value">197</span>
+          <span class="price-period">/mês</span>
+        </div>
+        <div class="price-note">Lançamento com 50% de desconto. Preço trava enquanto você continuar ativo.</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="dot"></span> Sem taxa de setup</div>
+          <div class="plan-feature"><span class="dot"></span> Sem contrato mínimo</div>
+          <div class="plan-feature"><span class="dot"></span> Cancela quando quiser</div>
+          <div class="plan-feature"><span class="dot"></span> Tudo incluso, sem módulo extra</div>
+          <div class="plan-feature"><span class="dot"></span> Dados são seus, sempre</div>
+        </div>
+        <a href="#" class="plan-cta">Começar agora por R$&nbsp;197/mês →</a>
+        <div class="plan-guarantee">🔒 7 dias de garantia. Se não gostar, devolve tudo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ───────────────────────────────────────────────────────────── -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label" style="text-align:center">Dúvidas frequentes</p>
+    <h2 class="section-title" style="text-align:center">Perguntas que você provavelmente<br/>vai ter antes de entrar</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Preciso saber de tecnologia para usar?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Não. O Sólida foi desenhado pra quem trabalha com serviço, não com computador. A interface é direta, sem termos técnicos, e a maioria das pessoas aprende o essencial em menos de uma hora. Se tiver dúvida, é só nos chamar no WhatsApp.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Como funciona a integração com o WhatsApp?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Você conecta seu número pelo QR Code nas configurações — é o mesmo processo de conectar o WhatsApp Web. Em menos de 2 minutos já está funcionando. O número fica ativo enquanto o sistema estiver rodando, sem precisar de app aberto no celular.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Posso usar um número diferente do meu pessoal?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Sim, e recomendamos isso. Muitas empresas usam um chip exclusivo para o atendimento. Funciona melhor para separar pessoal e profissional, e o chatbot fica mais livre para atender sem cruzar com suas conversas pessoais.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          O chatbot vai substituir meu atendimento?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Não — ele é um suporte, não uma substituição. O chatbot atende quando você não está disponível, fora do horário ou durante o serviço. Você configura a personalidade, o que ele pode e não pode responder, e pode desativar por cliente se preferir atender manualmente.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          E se eu precisar cancelar?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Sem multa, sem burocracia. Você cancela quando quiser. Seus dados ficam disponíveis para exportação por 30 dias após o cancelamento. Não temos interesse em segurar cliente que não está satisfeito — queremos que você fique porque o sistema vale.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Funciona para qualquer tipo de serviço?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Foi pensado para empresas de serviços técnicos: desentupidoras, encanadores, instaladores de ar-condicionado, dedetizadoras, limpeza, elétrica, pintura e afins. Se você atende clientes que ligam ou mandam mensagem pedindo uma visita, o Sólida foi feito pra você.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Quantos usuários posso adicionar?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">Sem limite de usuários no plano atual. Cadastre seus técnicos, atendentes e sócios. Cada um entra com seu próprio acesso e permissão — técnico vê os chamados dele, gerente vê tudo.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ──────────────────────────────────────────────────────── -->
+<section id="cta-final">
+  <div class="container">
+    <p class="section-label">Sem risco, sem contrato</p>
+    <h2 class="section-title">Pronto pra largar a planilha<br/>e a agenda de papel?</h2>
+    <p class="section-sub">Em menos de 30 minutos você conecta o WhatsApp, cadastra os primeiros clientes e já está operando. A bagunça para hoje.</p>
+    <div class="cta-final-group">
+      <a href="#preco" class="btn-white">
+        Começar por R$ 197/mês →
+      </a>
+      <a href="#faq" class="btn-outline-white">Ainda tenho dúvidas</a>
+    </div>
+    <p class="cta-note">7 dias de garantia. Se não funcionar pra você, devolvemos tudo sem perguntas.</p>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="logo footer-logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M15 5.5C15 4.12 13.88 3 12.5 3H7.5C6.12 3 5 4.12 5 5.5C5 6.88 6.12 8 7.5 8H12.5C13.88 8 15 9.12 15 10.5C15 11.88 13.88 13 12.5 13H7.5C6.12 13 5 14.12 5 15.5C5 16.88 6.12 18 7.5 18H12.5C13.88 18 15 16.88 15 15.5" stroke="white" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">Sólida CRM</span>
+    </a>
+    <div class="footer-links">
+      <a href="#features">Funcionalidades</a>
+      <a href="#preco">Plano</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#">Política de Privacidade</a>
+      <a href="#">Termos de Uso</a>
+    </div>
+    <div class="footer-copy">© 2026 Sólida CRM. Todos os direitos reservados.</div>
+  </div>
+</footer>
+
+<script>
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
